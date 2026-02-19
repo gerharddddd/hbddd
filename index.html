@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Mona 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --rose: #ff4d6d;
+  --blush: #ffb3c1;
+  --cream: #fff5f7;
+  --gold: #f4c542;
+  --deep: #1a0a10;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--deep);
+  font-family: 'DM Sans', sans-serif;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* ===== PARTICLES ===== */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  animation: floatUp var(--dur) var(--delay) infinite ease-in;
+}
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+/* ===== SCENE ===== */
+.scene {
+  position: relative;
+  width: 360px;
+  height: 500px;
+  perspective: 1200px;
+  z-index: 1;
+}
+
+/* ===== CARD ===== */
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+  border-radius: 24px;
+}
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+/* ===== FRONT ===== */
+.front {
+  background: linear-gradient(145deg, #ff4d6d 0%, #c9184a 60%, #590d22 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.front::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.15) 0%, transparent 60%);
+}
+.front-ribbon {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--gold), #ff9f1c, var(--gold));
+}
+.front-ribbon-bottom {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--gold), #ff9f1c, var(--gold));
+}
+
+.envelope-icon {
+  font-size: 80px;
+  animation: pulse 2s infinite ease-in-out;
+  filter: drop-shadow(0 8px 20px rgba(0,0,0,0.4));
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1) rotate(-3deg); }
+  50% { transform: scale(1.08) rotate(3deg); }
+}
+
+.front h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: white;
+  text-align: center;
+  line-height: 1.2;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+.front p {
+  color: rgba(255,255,255,0.75);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  animation: blink 1.5s infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 0.3; }
+}
+
+/* decorative dots */
+.dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.dot {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+}
+
+/* ===== BACK ===== */
+.back {
+  transform: rotateY(180deg);
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px 32px;
+}
+.back::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffb3c1 0%, transparent 70%);
+  pointer-events: none;
+}
+.back::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: -60px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffd6e0 0%, transparent 70%);
+  pointer-events: none;
+}
+.back-ribbon {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--gold), #ff9f1c, var(--gold));
+}
+
+.cake-wrap {
+  font-size: 88px;
+  line-height: 1;
+  filter: drop-shadow(0 6px 18px rgba(255,77,109,0.4));
+  animation: cakeIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+  animation-delay: 0.3s;
+  opacity: 0;
+}
+.card.flipped .cake-wrap {
+  opacity: 1;
+  animation: cakeIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.3s both;
+}
+@keyframes cakeIn {
+  from { transform: scale(0) rotate(-20deg); opacity: 0; }
+  to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.back-tag {
+  background: var(--rose);
+  color: white;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 100px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.5s 0.6s;
+}
+.card.flipped .back-tag {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.back h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  color: var(--deep);
+  text-align: center;
+  line-height: 1.25;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: all 0.6s 0.7s;
+}
+.card.flipped .back h1 {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.name-highlight {
+  color: var(--rose);
+  font-style: italic;
+}
+
+.divider {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blush), transparent);
+  margin: 4px 0;
+  opacity: 0;
+  transition: opacity 0.5s 0.9s;
+}
+.card.flipped .divider { opacity: 1; }
+
+.back p {
+  font-size: 15px;
+  color: #6b4555;
+  text-align: center;
+  line-height: 1.65;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.6s 1s;
+}
+.card.flipped .back p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.emoji-row {
+  display: flex;
+  gap: 12px;
+  font-size: 22px;
+  opacity: 0;
+  transition: opacity 0.5s 1.2s;
+}
+.card.flipped .emoji-row { opacity: 1; }
+
+/* ===== CONFETTI ===== */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99;
+  display: none;
+}
+.confetti-container.active { display: block; }
+
+.conf {
+  position: absolute;
+  top: -10px;
+  width: 10px;
+  height: 14px;
+  opacity: 0;
+  animation: confFall var(--cdur) var(--cdelay) ease-in forwards;
+}
+@keyframes confFall {
+  0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg) translateX(var(--cx)); opacity: 0; }
+}
+
+/* ===== HINT ===== */
+.hint {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.4);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  transition: opacity 0.5s;
+  z-index: 10;
+}
+.hint.hidden { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+
+<!-- Floating particles -->
+<div class="particles" id="particles"></div>
+
+<!-- Confetti -->
+<div class="confetti-container" id="confettiContainer"></div>
+
+<!-- Card Scene -->
+<div class="scene" id="scene">
+  <div class="card" id="card">
+
+    <!-- FRONT -->
+    <div class="card-face front" id="front">
+      <div class="front-ribbon"></div>
+      <div class="front-ribbon-bottom"></div>
+      <div class="dots" id="dots"></div>
+      <div class="envelope-icon">💌</div>
+      <h1>Ada pesan<br>spesial untukmu</h1>
+      <p>Ketuk untuk membuka</p>
+    </div>
+
+    <!-- BACK -->
+    <div class="card-face back" id="inside">
+      <div class="back-ribbon"></div>
+      <div class="back-tag">21 Tahun ✦ Selamat Ulang Tahun</div>
+      <div class="cake-wrap">🎂</div>
+      <h1>Selamat Ulang Tahun,<br><span class="name-highlight">Mona</span></h1>
+      <div class="divider"></div>
+      <p>Semoga di usia ke-21 ini,<br>semua impianmu menjadi nyata,<br>dan hidupmu selalu dipenuhi<br>kebahagiaan & cinta ✨</p>
+      <div class="emoji-row">🌸 🎉 🌷 🥂 🌟</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="hint" id="hint">Ketuk kartu untuk membuka 🎁</div>
+
+<script>
+/* ===== PARTICLES ===== */
+const particleColors = ['#ff4d6d','#ffb3c1','#f4c542','#ff9f1c','#ffd6e0'];
+const pContainer = document.getElementById('particles');
+for (let i = 0; i < 30; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random() * 10 + 4;
+  p.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random()*100}%;
+    background:${particleColors[Math.floor(Math.random()*particleColors.length)]};
+    --dur:${Math.random()*8+6}s;
+    --delay:${Math.random()*10}s;
+  `;
+  pContainer.appendChild(p);
+}
+
+/* ===== DOTS on front ===== */
+const dotsEl = document.getElementById('dots');
+for (let i = 0; i < 18; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot';
+  const s = Math.random() * 80 + 20;
+  d.style.cssText = `width:${s}px;height:${s}px;top:${Math.random()*100}%;left:${Math.random()*100}%;`;
+  dotsEl.appendChild(d);
+}
+
+/* ===== FLIP ===== */
+let opened = false;
+const card = document.getElementById('card');
+const hint = document.getElementById('hint');
+const confContainer = document.getElementById('confettiContainer');
+
+document.getElementById('scene').addEventListener('click', () => {
+  if (!opened) {
+    opened = true;
+    card.classList.add('flipped');
+    hint.classList.add('hidden');
+    launchConfetti();
+  }
+});
+
+/* ===== CONFETTI ===== */
+function launchConfetti() {
+  confContainer.classList.add('active');
+  const colors = ['#ff4d6d','#f4c542','#ffb3c1','#4ecdc4','#45b7d1','#96ceb4','#ffeaa7'];
+  const shapes = ['border-radius:2px','border-radius:50%','clip-path:polygon(50% 0%,0% 100%,100% 100%)'];
+  for (let i = 0; i < 120; i++) {
+    const c = document.createElement('div');
+    c.className = 'conf';
+    const shape = shapes[Math.floor(Math.random()*shapes.length)];
+    const w = Math.random() * 10 + 6;
+    const h = Math.random() * 14 + 6;
+    c.style.cssText = `
+      left:${Math.random()*100}%;
+      width:${w}px; height:${h}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      ${shape};
+      --cdur:${Math.random()*2.5+1.5}s;
+      --cdelay:${Math.random()*1.5}s;
+      --cx:${(Math.random()-0.5)*200}px;
+    `;
+    confContainer.appendChild(c);
+  }
+  setTimeout(() => { confContainer.innerHTML = ''; confContainer.classList.remove('active'); }, 5000);
+}
+</script>
+</body>
+</html>
